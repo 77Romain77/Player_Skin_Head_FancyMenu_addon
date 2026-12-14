@@ -1,0 +1,52 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '6.0.36'
+}
+
+group = 'fr.tfot'
+version = '1.0.4'
+base { archivesName = 'player-skin-head' }
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    runs {
+        client {
+            workingDirectory project.file('run')
+            mods {
+                playerskinhead { source sourceSets.main }
+            }
+        }
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+}
+
+def fancyVersion = providers.gradleProperty('fancyVersion').orElse('x4FT3DIs').get()
+def spiffyVersion = providers.gradleProperty('spiffyVersion').orElse('IsjK3J6S').get()
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.3.0'
+    implementation fg.deobf("maven.modrinth:Wq5SjeWM:${fancyVersion}")
+    implementation fg.deobf('maven.modrinth:J81TRJWm:skYziQQL')
+    runtimeOnly fg.deobf('maven.modrinth:melody:lJlW5r8R')
+    runtimeOnly fg.deobf("maven.modrinth:wtOPHICQ:${spiffyVersion}")
+    compileOnly 'org.jetbrains:annotations:24.1.0'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('jar').configure {
+    finalizedBy 'reobfJar'
+}

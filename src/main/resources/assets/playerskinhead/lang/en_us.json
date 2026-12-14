@@ -1,0 +1,8 @@
+{
+  "playerskinhead.element.name": "Player Skin Head",
+  "playerskinhead.element.description": "Displays the local player's current skin face. No external skin service is used.",
+  "playerskinhead.element.overlay_mode": "Skin Overlay Mode",
+  "playerskinhead.element.overlay_mode.follow_minecraft": "Follow Minecraft Hat Setting",
+  "playerskinhead.element.overlay_mode.force_on": "Force ON",
+  "playerskinhead.element.overlay_mode.force_off": "Force OFF"
+}
