@@ -1,3 +1,28 @@
 # Player Skin Head - FancyMenu Addon
 
-Client-side FancyMenu addon for Minecraft. Development in progress.
+Version 1.0.0 (initial implementation; runtime validation pending).
+
+A client-side Forge 1.20.1 addon for FancyMenu and optionally SpiffyHUD. It adds a native 2D element showing the local player's actual loaded skin, including an optional outer hat layer. It does not look up usernames or use Minotar, and does not bundle FancyMenu.
+
+## Installation
+
+- Minecraft 1.20.1, Forge 47.3.0 or newer, Java 21.
+- FancyMenu 3.9.9 or later for the same Minecraft version, with its normal dependencies.
+- SpiffyHUD 3.1.0 if editing the HUD (optional).
+- Put the addon JAR in the client mods folder only. No server plugin or mod is required.
+
+In the FancyMenu/SpiffyHUD layout editor add **Player Skin Head** (French: **Tête du joueur**). Move and resize it like an image element. Use the context menu to toggle the outer skin layer; other options use FancyMenu's native editor, including opacity, positioning, anchor, rotation, conditions and layer order. Save the layout as usual.
+
+In game the element uses the current local player texture resolved by Minecraft. SkinsRestorer should work as long as it updates that texture; no additional integration is necessary. A default skin is shown outside the world. The element does not cache skin IDs across sessions.
+
+## Build
+
+Use JDK 21 and Gradle 8.8: `gradle clean build`. The output is in `build/libs/`. GitHub Actions compiles against FancyMenu 3.9.9 and 3.11.2. These are compile-time checks, not gameplay tests; future releases are not guaranteed compatible. Minecraft version upgrades require separate ports.
+
+## Manual acceptance checks
+
+1. Open a FancyMenu editor and a SpiffyHUD layout with the addon installed. Add the element, resize and anchor it. Test opacity, rotation and layer order with a frame on top.
+2. Save, reopen the editor and restart Minecraft; check all options persist.
+3. Join the server using a restored custom skin; compare the face against the rendered player. Change skin, respawn, reconnect, and switch server; check the face follows the actual skin when Minecraft updates it.
+4. Toggle the outer skin layer using a skin with visible hair/hat pixels. Check transparent overlay pixels, GUI scale, and that other HUD elements keep their colors.
+5. Repeat with a default skin and the newer FancyMenu build. Check the client logs for errors.

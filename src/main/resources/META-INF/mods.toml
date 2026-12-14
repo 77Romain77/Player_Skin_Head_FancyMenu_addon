@@ -1,0 +1,32 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="playerskinhead"
+version="1.0.0"
+displayName="Player Skin Head - FancyMenu Addon"
+authors="TFOT"
+displayTest="IGNORE_ALL_VERSION"
+description='''Displays the local player's live skin face as a native FancyMenu element.'''
+
+[[dependencies.playerskinhead]]
+modId="forge"
+mandatory=true
+versionRange="[47.3.0,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.playerskinhead]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.playerskinhead]]
+modId="fancymenu"
+mandatory=true
+versionRange="[3.9.9,)"
+ordering="AFTER"
+side="CLIENT"

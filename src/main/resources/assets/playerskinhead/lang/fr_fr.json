@@ -1,0 +1,5 @@
+{
+  "playerskinhead.element.name": "Tête du joueur",
+  "playerskinhead.element.description": "Affiche le visage du skin actuel du joueur local. Aucun service externe de skins.",
+  "playerskinhead.element.overlay": "Afficher la seconde couche du skin"
+}
