@@ -1,6 +1,7 @@
 package fr.tfot.playerskinhead;
 
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -18,8 +19,10 @@ public final class PlayerSkinHeadMod {
 
     private static final class ClientRegistration {
         private static void setup(FMLClientSetupEvent event) {
-            event.enqueueWork(() -> de.keksuccino.fancymenu.customization.element.ElementRegistry
-                    .register(new PlayerHeadBuilder()));
+            event.enqueueWork(() -> {
+                de.keksuccino.fancymenu.customization.element.ElementRegistry.register(new PlayerHeadBuilder());
+                MinecraftForge.EVENT_BUS.addListener(ClientSkinCache::onClientTick);
+            });
         }
     }
 }

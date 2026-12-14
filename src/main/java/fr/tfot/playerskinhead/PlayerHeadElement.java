@@ -2,11 +2,8 @@ package fr.tfot.playerskinhead;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import de.keksuccino.fancymenu.customization.element.AbstractElement;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.resources.DefaultPlayerSkin;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.player.PlayerModelPart;
 import org.lwjgl.opengl.GL11;
 
 public final class PlayerHeadElement extends AbstractElement {
@@ -24,12 +21,7 @@ public final class PlayerHeadElement extends AbstractElement {
         float alpha = Math.max(0.0f, Math.min(1.0f, opacity));
         if (w <= 0 || h <= 0 || alpha <= 0.0f) return;
 
-        Minecraft mc = Minecraft.getInstance();
-        // Always resolve the actual local player texture, not the launcher username.
-        // Before joining a world use a harmless default; do not make a skin request.
-        ResourceLocation skin = mc.player != null
-                ? mc.player.getSkinTextureLocation()
-                : DefaultPlayerSkin.getDefaultSkin();
+        ResourceLocation skin = ClientSkinCache.getSkin();
         int x = getAbsoluteX(), y = getAbsoluteY();
 
         graphics.flush();
@@ -41,8 +33,8 @@ public final class PlayerHeadElement extends AbstractElement {
             graphics.setColor(1.0f, 1.0f, 1.0f, alpha);
             // Standard Minecraft skin atlas: face at (8,8), outer head at (40,8).
             graphics.blit(skin, x, y, w, h, 8.0f, 8.0f, 8, 8, 64, 64);
-            // Read the local option every render, including while the skin settings screen is open.
-            if (overlayMode.isVisible(mc.options.isModelPartEnabled(PlayerModelPart.HAT))) {
+            // The local Hat preference is refreshed once per client tick.
+            if (overlayMode.isVisible(ClientSkinCache.isHatEnabled())) {
                 graphics.blit(skin, x, y, w, h, 40.0f, 8.0f, 8, 8, 64, 64);
             }
         } finally {
