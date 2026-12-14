@@ -15,6 +15,7 @@ public final class PlayerHeadElement extends AbstractElement {
 
     public PlayerHeadElement(PlayerHeadBuilder builder) {
         super(builder);
+        this.allowDepthTestManipulation = true;
     }
 
     @Override
@@ -29,7 +30,7 @@ public final class PlayerHeadElement extends AbstractElement {
         // Before joining a world use a harmless default; do not make a skin request.
         ResourceLocation skin = mc.player != null
                 ? mc.player.getSkinTextureLocation()
-                : DefaultPlayerSkin.getDefaultSkin(mc.getUser().getProfileId());
+                : DefaultPlayerSkin.getDefaultSkin();
         int x = getAbsoluteX(), y = getAbsoluteY();
 
         graphics.flush();
