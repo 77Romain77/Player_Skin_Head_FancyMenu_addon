@@ -1,5 +1,5 @@
 {
   "playerskinhead.element.name": "Player Skin Head",
   "playerskinhead.element.description": "Displays the local player's current skin face. No external skin service is used.",
-  "playerskinhead.element.overlay": "Show skin overlay (hat layer)"
+  "playerskinhead.element.overlay": "Allow skin overlay (follows Minecraft Hat setting)"
 }
