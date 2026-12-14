@@ -13,16 +13,20 @@ public final class PlayerSkinHeadMod {
 
     public PlayerSkinHeadMod() {
         if (FMLEnvironment.dist == Dist.CLIENT) {
+            ClientRegistration.registerElement();
             FMLJavaModLoadingContext.get().getModEventBus().addListener(ClientRegistration::setup);
         }
     }
 
     private static final class ClientRegistration {
+        private static void registerElement() {
+            // FancyMenu can deserialize layouts before FMLClientSetupEvent's queued work.
+            // Register during mod construction so saved layouts recognize our element on first load.
+            de.keksuccino.fancymenu.customization.element.ElementRegistry.register(new PlayerHeadBuilder());
+        }
+
         private static void setup(FMLClientSetupEvent event) {
-            event.enqueueWork(() -> {
-                de.keksuccino.fancymenu.customization.element.ElementRegistry.register(new PlayerHeadBuilder());
-                MinecraftForge.EVENT_BUS.addListener(ClientSkinCache::onClientTick);
-            });
+            event.enqueueWork(() -> MinecraftForge.EVENT_BUS.addListener(ClientSkinCache::onClientTick));
         }
     }
 }

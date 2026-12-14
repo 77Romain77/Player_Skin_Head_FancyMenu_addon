@@ -4,7 +4,7 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="playerskinhead"
-version="1.0.3"
+version="1.0.4"
 displayName="Player Skin Head - FancyMenu Addon"
 authors="TFOT"
 displayTest="IGNORE_ALL_VERSION"
