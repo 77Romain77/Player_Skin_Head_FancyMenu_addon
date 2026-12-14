@@ -5,7 +5,7 @@ plugins {
 
 group = 'fr.tfot'
 version = '1.0.0'
-base { archivesName = 'player-skin-head-fancymenu-forge-1.20.1' }
+base { archivesName = 'player-skin-head' }
 
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(21)

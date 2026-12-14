@@ -10,16 +10,6 @@ permissions:
 
 jobs:
   build:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - label: fancymenu-3.9.9
-            fancy: x4FT3DIs
-            spiffy: IsjK3J6S
-          - label: fancymenu-3.11.2
-            fancy: YdGxmiXW
-            spiffy: IsjK3J6S
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -30,10 +20,13 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.8'
-      - name: Compile and reobfuscate
-        run: gradle --no-daemon clean build -PfancyVersion=${{ matrix.fancy }} -PspiffyVersion=${{ matrix.spiffy }}
-      - uses: actions/upload-artifact@v4
+      - name: Check compilation with FancyMenu 3.11.2
+        run: gradle --no-daemon clean compileJava -PfancyVersion=YdGxmiXW -PspiffyVersion=IsjK3J6S
+      - name: Build universal addon against FancyMenu 3.9.9
+        run: gradle --no-daemon clean build -PfancyVersion=x4FT3DIs -PspiffyVersion=IsjK3J6S
+      - name: Upload single addon JAR
+        uses: actions/upload-artifact@v4
         with:
-          name: player-skin-head-1.0.0-${{ matrix.label }}
-          path: build/libs/*.jar
+          name: player-skin-head-1.0.0
+          path: build/libs/player-skin-head-1.0.0.jar
           if-no-files-found: error

@@ -17,7 +17,7 @@ In game the element uses the current local player texture resolved by Minecraft.
 
 ## Build
 
-Use JDK 21 and Gradle 8.8: `gradle clean build`. The output is in `build/libs/`. GitHub Actions compiles against FancyMenu 3.9.9 and 3.11.2. These are compile-time checks, not gameplay tests; future releases are not guaranteed compatible. Minecraft version upgrades require separate ports.
+Use JDK 21 and Gradle 8.8: `gradle clean build`. The output is `build/libs/player-skin-head-1.0.0.jar`. GitHub Actions checks compilation against FancyMenu 3.11.2, then builds against the minimum supported version (3.9.9) and uploads only the latter JAR as a single artifact. These are compile-time checks, not gameplay tests; future releases are not guaranteed compatible. Minecraft version upgrades require separate ports.
 
 ## Manual acceptance checks
 
