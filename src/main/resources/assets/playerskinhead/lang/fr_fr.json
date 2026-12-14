@@ -1,5 +1,8 @@
 {
   "playerskinhead.element.name": "Tête du joueur",
   "playerskinhead.element.description": "Affiche le visage du skin actuel du joueur local. Aucun service externe de skins.",
-  "playerskinhead.element.overlay": "Autoriser la seconde couche du skin (suit le réglage Chapeau de Minecraft)"
+  "playerskinhead.element.overlay_mode": "Mode de la seconde couche",
+  "playerskinhead.element.overlay_mode.follow_minecraft": "Suivre le réglage Chapeau de Minecraft",
+  "playerskinhead.element.overlay_mode.force_on": "Forcer ON",
+  "playerskinhead.element.overlay_mode.force_off": "Forcer OFF"
 }

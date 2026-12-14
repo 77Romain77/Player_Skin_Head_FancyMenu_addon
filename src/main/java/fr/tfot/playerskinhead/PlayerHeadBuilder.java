@@ -21,12 +21,16 @@ public final class PlayerHeadBuilder extends ElementBuilder<PlayerHeadElement, P
 
     @Override
     public PlayerHeadElement deserializeElement(SerializedElement data) {
-        return buildDefaultInstance();
+        PlayerHeadElement head = buildDefaultInstance();
+        head.overlayMode = SkinOverlayMode.fromSaved(
+                data.getValue("tfot_skin_overlay_mode"), data.getValue("tfot_show_skin_overlay"));
+        return head;
     }
 
     @Override
     protected SerializedElement serializeElement(PlayerHeadElement head, SerializedElement data) {
-        // FancyMenu persists registered properties and common element settings itself.
+        // Keep a stable serialized mode and migrate legacy boolean layouts when loading.
+        data.putProperty("tfot_skin_overlay_mode", head.overlayMode.name());
         return data;
     }
 
